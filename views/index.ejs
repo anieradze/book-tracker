@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Tracker</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<h1>Book Tracker</h1>
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Book Title" required>
+    <input type="text" name="author" placeholder="Author" required>
+
+    <select name="status" required>
+        <option value="წასაკითხი">წასაკითხი</option>
+        <option value="წაკითხული">წაკითხული</option>
+    </select>
+
+    <button type="submit">Add Book</button>
+</form>
+<% if (books.length === 0) { %>
+    <p>თქვენი ბიბლიოთეკა ცარიელია</p>
+<% } else { %>
+    <ul>
+        <% books.forEach(book => { %>
+            <li>
+                <strong><%= book.title %></strong> - <%= book.author %> (<%= book.status %>)
+                <form action="/delete" method="POST" style="display:inline;">
+                    <input type="hidden" name="id" value="<%= book.id %>">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+<% } %>
+</body>
+</html>
